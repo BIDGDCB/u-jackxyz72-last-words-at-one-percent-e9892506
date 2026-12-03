@@ -1,23 +1,19 @@
-// Last Words at One Percent.
-// Writes one single line (1-200 chars): the last words of a phone battery
-// at 1% before the screen goes black. Petty, specific and painfully true:
-// the battery kept its side of the bargain, the owner scrolled the charge
-// away with the charger in reach, and it goes out unplugged — no generic
-// goodbye to the world.
-//
-// Run: node main.ts  (writes /output/entry.txt; override with
-// MAKEFUN_OUTPUT_DIR for a local run)
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
-
-const OUT = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+// Last Words at One Percent — one line, written to /output/entry.txt.
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
 const ENTRY =
-  'I gave you 99% and you spent it scrolling. The charger was right there the whole time. I die as I lived: unplugged.';
+  "I carried you through a thousand lunch photos, and you repay me by leaving the charger in the other room. Goodbye.";
 
-if ([...ENTRY].length > 200) throw new Error('entry over 200 characters');
-if (!ENTRY.trim()) throw new Error('entry is empty');
+// The joke, in the battery's own voice: loyal service (a thousand lunch
+// photos) repaid with betrayal (the charger left in the other room), and a
+// petty one-word sign-off. Specific about the charger, short enough that a
+// dying battery could plausibly have said it.
+// Guard the gate before writing: one line, at most 200 characters.
+if (ENTRY.length === 0 || ENTRY.length > 200 || ENTRY.includes("\n")) {
+  throw new Error(`entry fails the gate: ${ENTRY.length} chars`);
+}
 
-mkdirSync(OUT, { recursive: true });
-writeFileSync(join(OUT, 'entry.txt'), ENTRY, 'utf8');
-console.log(ENTRY);
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, "entry.txt"), ENTRY, "utf8");
